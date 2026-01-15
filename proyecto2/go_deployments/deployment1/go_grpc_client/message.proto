@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package ="./;cliente";
+
+package cliente;
+
+
+service ClientService {
+    rpc SendWeather (WeatherRequest) returns (ClientResponse);
+}
+
+message WeatherRequest {
+    string description = 1;
+    string country = 2;
+    string weather = 3;
+}
+
+
+message ClientResponse {
+    string succes = 1;
+}

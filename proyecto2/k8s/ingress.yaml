@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rust-api-ingress
+  namespace: ingress-data
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: 35.193.88.224.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: p1-service
+                port:
+                  number: 80

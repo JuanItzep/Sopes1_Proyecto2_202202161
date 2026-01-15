@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-rabbit
+  namespace: ingress-data
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-server-rabbit
+  template:
+    metadata:
+      labels:
+        app: grpc-server-rabbit
+    spec:
+      containers:
+        - name: grpc-server-rabbit
+          image: 34-28-200-142.nip.io/proj/go-grpc-server-rabbit:1.0.0 
+          ports:
+            - containerPort: 50051
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+      imagePullSecrets:
+        - name: harbor-creds 
+            

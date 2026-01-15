@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: valkey
+  namespace: bds
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: valkey
+  template:
+    metadata:
+      labels:
+        app: valkey
+    spec:
+      containers:
+        - name: valkey
+          image: valkey/valkey:7.2.5
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: "512m"
+              memory: "1000Mi"
+            limits:
+              cpu: "512m"
+              memory: "1000Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: valkey-service
+  namespace: bds
+spec:
+  selector:
+    app: valkey
+  ports:
+    - port: 6379
+      protocol: TCP
+      targetPort: 6379
+  type: ClusterIP

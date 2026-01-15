@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-kafka
+  namespace: ingress-data
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-server-kafka
+  template:
+    metadata:
+      labels:
+        app: grpc-server-kafka
+    spec:
+      containers:
+        - name: grpc-server-kafka
+          image: 34-28-200-142.nip.io/proj/go-grpc-server-kafka:1.0.0
+          ports:
+            - containerPort: 50051
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+      imagePullSecrets:
+        - name: harbor-creds  

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rust-api
+  namespace: ingress-data   
+spec:
+  replicas: 1                 
+  selector:
+    matchLabels:
+      app: rust-api
+  template:
+    metadata:
+      labels:
+        app: rust-api
+    spec:
+      containers:
+        - name: rust-api
+          image: 34-28-200-142.nip.io/proj/rust-api:1.0.0  
+          ports:
+            - containerPort: 8080                 
+          resources:
+            requests:
+              cpu: "100m"    
+              memory: "128Mi"
+            limits:
+              cpu: "500m"    
+              memory: "256Mi"
+      imagePullSecrets:
+        - name: harbor-creds
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: rust-api-hpa
+  namespace: ingress-data
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: rust-api
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 30
